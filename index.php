@@ -1,10 +1,11 @@
 <?php
 //Datos de conexión (deben coincidir con docker-compose.yml)
 $host = "db"; // Nombre del servicio de la base de datos en docker-compose.yml
-$dbname = "mi_base";
-$user = "usuario";
-$password = "password123";
+$dbname = getenv('MYSQL_DATABASE') ;
+$user = getenv('MYSQL_USER') ;
+$password = getenv('MYSQL_PASSWORD') ;
 
+echo "$host.$dbname.$user.$password";
 // Intentar conexión
 $conn = new mysqli($host, $user, $password, $dbname);
 

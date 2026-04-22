@@ -6,10 +6,10 @@ services:
     container_name: lamp_mysql
     restart: always
     environment:
-      MYSQL_ROOT_PASSWORD: rootpassword
-      MYSQL_DATABASE: mi_base
-      MYSQL_USER: usuario
-      MYSQL_PASSWORD: password123
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
     ports:
       - "3306:3306"
     volumes:
@@ -25,7 +25,7 @@ services:
     ports:
       - "8080:80"
     volumes:
-      - ./www:/var/www/html
+      - .:/var/www/html
     depends_on:
       - db
     networks:
